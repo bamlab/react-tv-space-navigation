@@ -9,6 +9,7 @@ import { NodeOrientation } from '../types/orientation';
 import { NodeIndexRange } from '@bam.tech/lrud';
 import { SpatialNavigationNodeRef } from '../types/SpatialNavigationNodeRef';
 import { useIsRootActive } from '../context/IsRootActiveContext';
+import { mergeRefs } from '../helpers/mergeRefs';
 
 type NonFocusableNodeState = {
   /** Returns whether the root is active or not. An active node is active if one of its children is focused. */
@@ -68,24 +69,11 @@ const useBindRefToChild = () => {
   const childRef = useRef<View | null>(null);
 
   const bindRefToChild = (child: React.ReactElement) => {
-    return React.cloneElement(child, {
-      // @ts-expect-error @fixme can't find how to type this properly -- new error since react 19
-      ...child.props,
-      ref: (node: View) => {
-        // We need the reference for our scroll handling
-        childRef.current = node;
+    const childWithRef = child as React.ReactElement<{ ref?: React.Ref<View> }>;
 
-        // @ts-expect-error @fixme This works at runtime but we couldn't find how to type it properly.
-        // Let's check if a ref was given (not by us)
-        const { ref } = child;
-        if (typeof ref === 'function') {
-          ref(node);
-        }
-
-        if (ref?.current !== undefined) {
-          ref.current = node;
-        }
-      },
+    return React.cloneElement(childWithRef, {
+      // We need the reference for our scroll handling, but a ref might also have been given by the user
+      ref: mergeRefs([childRef, childWithRef.props.ref]),
     });
   };
 
