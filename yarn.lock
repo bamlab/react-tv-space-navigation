@@ -12006,6 +12006,8 @@ __metadata:
     webpack: ^5.88.1
     webpack-cli: ^5.1.4
     webpack-dev-server: ^4.15.1
+  peerDependencies:
+    react: ">=19"
   languageName: unknown
   linkType: soft
 
