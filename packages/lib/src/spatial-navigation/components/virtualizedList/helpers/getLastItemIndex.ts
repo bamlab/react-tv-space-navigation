@@ -33,7 +33,7 @@ export const getLastLeftItemIndex = <T>(
     for (let index = data.length - 1; index >= 0; index--) {
       totalSize += itemSizeInPx(data[index]);
 
-      if (totalSize >= listSizeInPx) {
+      if (totalSize > listSizeInPx) {
         // If we exceed the list size, we return the index of the previous item (list is iterated backwards, so index + 1)
         return index + 1;
       }
@@ -86,7 +86,7 @@ export const getLastRightItemIndex = <T>(
     for (let index = 0; index < data.length; index++) {
       totalSize += itemSizeInPx(data[index]);
 
-      if (totalSize >= listSizeInPx) {
+      if (totalSize > listSizeInPx) {
         // If we exceed the list size, we return the index of the previous item
         return index - 1;
       }
