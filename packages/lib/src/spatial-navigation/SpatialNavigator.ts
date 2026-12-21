@@ -60,6 +60,20 @@ export default class SpatialNavigator {
     this.lrud.unregisterNode(...params);
   }
 
+  /**
+   * Updates the focusability of an already registered node, without having to re-register it
+   * (which would also unregister all of its children).
+   */
+  public setIsFocusable(id: string, isFocusable: boolean) {
+    const focusedNode = this.lrud.getCurrentFocusNode();
+    this.lrud.setNodeFocusable(id, isFocusable);
+
+    // When there is no other node to focus, LRUD drops the focus without calling onBlur.
+    if (focusedNode && !this.lrud.getCurrentFocusNode()) {
+      focusedNode.onBlur?.(focusedNode);
+    }
+  }
+
   public async handleKeyDown(direction: Direction | null) {
     if (!direction) return;
     if (!this.hasRootNode) return;

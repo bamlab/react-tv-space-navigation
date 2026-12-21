@@ -202,6 +202,11 @@ export const SpatialNavigationNode = forwardRef<SpatialNavigationNodeRef, Props>
       // eslint-disable-next-line react-hooks/exhaustive-deps -- unfortunately, we can't have clean effects with lrud for now
     }, [parentId]);
 
+    // This must stay before the default focus effect: a node has to be focusable to grab the focus.
+    useEffect(() => {
+      spatialNavigator.setIsFocusable(id, isFocusable);
+    }, [spatialNavigator, id, isFocusable]);
+
     useEffect(() => {
       if (shouldHaveDefaultFocus && isFocusable && !spatialNavigator.hasOneNodeFocused()) {
         spatialNavigator.handleOrQueueDefaultFocus(id);
